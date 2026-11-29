@@ -49,6 +49,12 @@ export interface DeepShrinkConfig {
 	compressMinChars: number;
 	compressTargetRatio: number;
 	language: 'auto' | 'fr' | 'en' | 'es' | 'de';
+
+	dictEncodeEnabled: boolean;
+	dictMinFreq: number;
+	dictMaxAtoms: number;
+	dictMaxEntries: number;
+	dictMinSavingsPct: number;
 	
 	
 	
@@ -65,6 +71,9 @@ export interface DeepShrinkConfig {
 
 	playbookEnabled: boolean;
 	playbookMaxEntries: number;
+
+	mmrEnabled: boolean;
+	mmrLambda: number;
 }
 
 export const DEFAULT_CONFIG: DeepShrinkConfig = {
@@ -107,6 +116,11 @@ export const DEFAULT_CONFIG: DeepShrinkConfig = {
 	compressMinChars: 500,
 	compressTargetRatio: 0.65,
 	language: 'auto',
+	dictEncodeEnabled: true,
+	dictMinFreq: 3,
+	dictMaxAtoms: 8,
+	dictMaxEntries: 64,
+	dictMinSavingsPct: 5,
 	viewEnabled: false,
 	maskEnabled: true,
 	maskKeepLast: 8,
@@ -118,6 +132,8 @@ export const DEFAULT_CONFIG: DeepShrinkConfig = {
 	maskPerModel: {},
 	playbookEnabled: true,
 	playbookMaxEntries: 24,
+	mmrEnabled: true,
+	mmrLambda: 0.7,
 };
 
 export interface MaskModelOverride {

@@ -108,6 +108,19 @@ export function compareCommitments(original: string, compressed: string): Commit
 	};
 }
 
+export function commitmentRanges(text: string): Array<[number, number]> {
+	const ranges: Array<[number, number]> = [];
+	for (const re of [NEGATION_RE, ERROR_LINE_RE, URL_RE, VERSION_RE, HASH_RE, PATH_RE]) {
+		const scan = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+		for (const m of text.matchAll(scan)) {
+			if (m[0].length === 0) continue;
+			const at = m.index ?? 0;
+			ranges.push([at, at + m[0].length]);
+		}
+	}
+	return ranges;
+}
+
 export function recordCommitments(meter: CommitmentMeter, report: CommitmentReport, tool?: string, at = Date.now()): void {
 	if (report.total === 0) return;
 	meter.checks += 1;

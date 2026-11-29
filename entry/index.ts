@@ -57,15 +57,19 @@ function badge(enabled: boolean): string {
 	return enabled ? `${flexoki.green('●')} ${flexoki.bold('ON')}` : `${flexoki.red('●')} ${flexoki.bold('OFF')}`;
 }
 import type { LogLevel } from '../core/config.ts';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 function computeRev(): string {
 	try {
 		const base = new URL('../', import.meta.url);
+		const runtimeFiles = readdirSync(new URL('runtime/', base))
+			.filter(f => typeof f === 'string' && f.endsWith('.ts'))
+			.sort()
+			.map(f => `runtime/${f}`);
 		const files = [
 			'entry/index.ts',
-			'runtime/executor.ts',
+			...runtimeFiles,
 			'core/config.ts',
 			'core/mask.ts',
 			'core/model-window.ts',
