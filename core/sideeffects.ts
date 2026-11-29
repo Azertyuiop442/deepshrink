@@ -10,7 +10,7 @@ const SIDE_EFFECT_BINARIES = new Set([
 	'open', 'watch', 'yes', 'sleep', 'time',
 	'sudo', 'doas', 'launchctl', 'systemctl',
 	'terraform', 'tofu', 'kubectl', 'aws', 'gcloud', 'az', 'flyctl', 'vercel', 'netlify', 'wrangler', 'supabase', 'firebase',
-	'nodebrew', 'bunx', 'npx', 'pnpx', 'yarn', 'pnpm',
+	'nodebrew', 'bunx', 'npx', 'pnpx', 'yarn', 'pnpm', 'composer',
 ]);
 
 const SIDE_EFFECT_PAIRS = new Set([
@@ -30,6 +30,8 @@ const SIDE_EFFECT_PAIRS = new Set([
 	'cargo install', 'cargo add', 'cargo remove', 'cargo publish',
 	'cargo run', 'cargo test', 'cargo build', 'cargo bench',
 	'gem install', 'gem uninstall', 'gem push',
+	'composer install', 'composer update', 'composer require', 'composer remove',
+	'composer dump-autoload', 'composer dumpautoload',
 	'brew install', 'brew uninstall', 'brew upgrade', 'brew link', 'brew unlink',
 	'apt install', 'apt remove', 'apt upgrade', 'apt-get install', 'apt-get remove', 'apt-get upgrade',
 	'docker build', 'docker push', 'docker pull', 'docker rm', 'docker rmi',
@@ -57,7 +59,8 @@ export function isSideEffectCommand(cmd: string): boolean {
 			i++;
 		}
 		if (i >= tokens.length) continue;
-		const bin = tokens[i];
+		const rawBin = tokens[i];
+		const bin = rawBin.includes('/') ? rawBin.split('/').pop() || rawBin : rawBin;
 		const sub = tokens[i + 1];
 		if (SIDE_EFFECT_BINARIES.has(bin)) return true;
 		if (sub && SIDE_EFFECT_PAIRS.has(`${bin} ${sub}`)) return true;

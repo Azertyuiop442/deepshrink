@@ -71,17 +71,19 @@ export class EventLog {
 		if (this.buffer.length > 0) {
 			const batch = this.buffer.splice(0, this.buffer.length);
 			const lines = batch.map(e => JSON.stringify(e) + '\n').join('');
-			this.pending = this.pending.then(async () => {
-				await mkdir(this.dir, { recursive: true });
-				const handle = await open(this.path, 'a');
-				try {
-					await handle.write(lines, 'utf8');
-				} finally {
-					await handle.close();
-				}
-			});
+			this.pending = this.pending
+				.then(async () => {
+					await mkdir(this.dir, { recursive: true });
+					const handle = await open(this.path, 'a');
+					try {
+						await handle.write(lines, 'utf8');
+					} finally {
+						await handle.close();
+					}
+				})
+				.catch(() => {});
 		}
-		await this.pending.catch(() => {});
+		await this.pending;
 	}
 
 	

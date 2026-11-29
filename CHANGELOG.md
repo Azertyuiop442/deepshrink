@@ -2,6 +2,26 @@
 
 Notable changes per release, following semantic versioning.
 
+## [1.1.3] - 2026-11-29
+
+### Fixed
+
+- `core/sideeffects.ts`: `composer` was absent from both the binary and the pair guard lists, so `composer update` / `composer install` / `composer require` could be re-served from a stale blob instead of re-executed. Any Composer ecosystem repo was affected.
+- `core/sideeffects.ts`: absolute and dot-relative binary paths were not normalized before the guard lookup. `/usr/local/bin/php artisan test` or `/opt/homebrew/bin/bun install` bypassed detection while `php artisan test` was caught. The classifier now compares on the basename.
+- `core/config.ts`: `neverElidePrefixes` had no `composer`, `vendor/bin` or `php artisan` entry.
+
+### Changed
+
+- `runtime/recall.ts`: stale blob verdicts are cached for five seconds and per-call stat memoization dedupes repeat candidates of the same file, removing the re-stat/re-drop sweep on every recall (240k stale drops against 32k served). Only stale verdicts are cached: a file that turned fresh keeps being skipped, so the freshness proof never serves stale content.
+
+### Added
+
+- `test/sideeffects.test.mjs`: regression cases for Composer coverage, basename normalization, and the `neverElidePrefixes` contract.
+- Recall events carry `candidates`, `matched`, `narrowed` and `elapsedMs`; `metrics.json` payloads carry a schema version and `savedAt`.
+
+See [FINDINGS-2026-11-19.md](./FINDINGS-2026-11-19.md) for the audit that surfaced these gaps, the deliberate
+conservative choice on `composer audit`, and the one pre-existing gap left open (`vite`).
+
 ## [1.1.2] - 2026-10-14
 
 ### Changed

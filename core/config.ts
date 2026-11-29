@@ -109,6 +109,7 @@ export const DEFAULT_CONFIG: DeepShrinkConfig = {
 		'rm ', 'rm -rf', 'mv ', 'cp ', 'mkdir', 'touch', 'chmod', 'chown',
 		'kill', 'pkill', 'taskkill', 'systemctl', 'launchctl', 'brew install', 'brew upgrade', 'brew uninstall',
 		'pip install', 'pip uninstall', 'cargo install', 'cargo build', 'cargo run', 'cargo test', 'bun test',
+		'composer', 'vendor/bin', 'php artisan',
 		'node ', 'node --', 'python3', 'python ', 'curl', 'wget', 'ping', 'ssh', 'scp',
 		'watch', 'tail -f', 'yes', 'sleep', 'time', 'sudo',
 	],
